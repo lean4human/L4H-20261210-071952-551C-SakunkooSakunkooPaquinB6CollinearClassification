@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A lattice triangle $T$ is the convex hull in $\\mathbb{R}^2$ of three noncollinear points of $\\mathbb{Z}^2$.",
+      "id": "triangle_geometry",
+      "lean_fragment": "structure B6LatticeTriangle where\n  a : ℤ × ℤ\n  b : ℤ × ℤ\n  c : ℤ × ℤ\n  nondegenerate :\n    (b.1 - a.1) * (c.2 - a.2) - (b.2 - a.2) * (c.1 - a.1) ≠ 0\n\ndef B6LatticeTriangle.embed (p : ℤ × ℤ) : ℝ × ℝ := (p.1, p.2)\n\ndef B6LatticeTriangle.region (T : B6LatticeTriangle) : Set (ℝ × ℝ) :=\n  convexHull ℝ {B6LatticeTriangle.embed T.a, B6LatticeTriangle.embed T.b,\n    B6LatticeTriangle.embed T.c}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $B(T)$ count the lattice points on its boundary, including all three vertices, and let $I(T)$ count the lattice points in its interior.",
+      "id": "boundary_and_interior_counts",
+      "lean_fragment": "noncomputable def B6LatticeTriangle.boundaryCount (T : B6LatticeTriangle) : ℕ :=\n  (B6LatticeTriangle.embed ⁻¹' frontier T.region).ncard\n\nnoncomputable def B6LatticeTriangle.interiorCount (T : B6LatticeTriangle) : ℕ :=\n  (B6LatticeTriangle.embed ⁻¹' _root_.interior T.region).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A positive integer $k$ is called $B_6$-collinear if there exists at least one lattice triangle with $B(T)=6$ and $I(T)=k$",
+      "id": "realization_exists",
+      "lean_fragment": "def IsB6Collinear (k : ℕ) : Prop :=\n  ∃ T : B6LatticeTriangle, T.boundaryCount = 6 ∧ T.interiorCount = k ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and every lattice triangle with these two counts has all its interior lattice points on a common straight line.",
+      "id": "forced_collinearity",
+      "lean_fragment": "    ∀ U : B6LatticeTriangle, U.boundaryCount = 6 → U.interiorCount = k →\n      Collinear ℝ (B6LatticeTriangle.embed ''\n        (B6LatticeTriangle.embed ⁻¹' _root_.interior U.region))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The authors ask which integers, if any, are $B_6$-collinear. Prove that the set of all $B_6$-collinear positive integers is exactly $\\{1,2\\}$.",
+      "id": "classification",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 0 < k → (IsB6Collinear k ↔ k = 1 ∨ k = 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4f0e324d02e1d926b22ac6884f845b8fd9b472b3",
+  "reading": {
+    "en": {
+      "contribution": "The target states the full six-boundary-point classification as an equivalence for every positive interior count. It includes both the existence of a realizing triangle and collinearity in every realizing triangle.",
+      "credit": "Jonathan Sakunkoo, Annabella Sakunkoo and Dana Paquin pose this question in Section 6 of arXiv:2608.00889v1 and define the property in Section 1. The fixed TrureTuring declaration b6_collinear_iff_unconditional supplies the classification formalized here.",
+      "motivation": "The paper determines when interior lattice points must be collinear for triangles with four or five boundary lattice points. Its first follow-up question asks for the corresponding classification with exactly six boundary lattice points.",
+      "statement": "A lattice triangle $T$ is the convex hull in $\\mathbb{R}^2$ of three noncollinear points of $\\mathbb{Z}^2$. Let $B(T)$ count the lattice points on its boundary, including all three vertices, and let $I(T)$ count the lattice points in its interior.\n\nA positive integer $k$ is called $B_6$-collinear if there exists at least one lattice triangle with $B(T)=6$ and $I(T)=k$, and every lattice triangle with these two counts has all its interior lattice points on a common straight line.\n\nThe authors ask which integers, if any, are $B_6$-collinear. Prove that the set of all $B_6$-collinear positive integers is exactly $\\{1,2\\}$.",
+      "title": "Sakunkoo–Sakunkoo–Paquin’s classification question for B6-collinear integers"
+    },
+    "zh": {
+      "contribution": "Lean 目标对每个正整数内部格点数给出双向分类，保留实现该计数的格点三角形的存在性，并量化到满足相同计数的每一个三角形。",
+      "credit": "Jonathan Sakunkoo、Annabella Sakunkoo 与 Dana Paquin 在 arXiv:2608.00889v1 第 6 节提出该问题，并在第 1 节给出定义。冻结命题中的分类答案由 TrureTuring 的固定声明 b6_collinear_iff_unconditional 给出。",
+      "motivation": "论文给出了四个和五个边界格点情形的分类。结语的第一问要求确定边界恰有六个格点时，哪些正整数内部格点数会强制所有实现该计数的三角形的内部格点共线。",
+      "statement": "格点三角形 $T$ 是三个不共线的 $\\mathbb{Z}^2$ 中的点在 $\\mathbb{R}^2$ 中的凸包。记 $B(T)$ 为其边界上全部格点的数目（包含三个顶点），$I(T)$ 为其内部格点的数目。\n\n若至少存在一个满足 $B(T)=6$ 且 $I(T)=k$ 的格点三角形，并且每个满足这两个计数条件的格点三角形的全部内部格点均位于同一条直线上，则称正整数 $k$ 为 $B_6$-共线整数。\n\n作者询问哪些整数是 $B_6$-共线整数。证明所有 $B_6$-共线正整数构成的集合恰为 $\\{1,2\\}$。",
+      "title": "Sakunkoo–Sakunkoo–Paquin 的六边界格点三角形共线整数分类问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-071952-551C-SakunkooSakunkooPaquinB6CollinearClassification",
+  "review_scope": {
+    "boundary_cases": "The frontier includes the vertices, the interior is strict, and positivity excludes zero. Counts one and two still require realizing triangles.",
+    "correspondence": {
+      "conclusion": "The target states that the full predicate holds exactly for the positive counts one and two, giving both directions of the classification.",
+      "correspondence": "Equality of the set of qualifying positive integers with the two-element set is encoded as the pointwise equivalence between IsB6Collinear k and k = 1 or k = 2, for every k satisfying 0 < k.",
+      "definitions": "The frozen Lean target represents a lattice triangle by three noncollinear integer-coordinate vertices and uses the integer points in the frontier and interior of the real convex hull.",
+      "hypotheses": "The positive interior count k is arbitrary. Both triangles in the predicate are subject to boundary count equal to six and interior count equal to k.",
+      "reviewer": "site-review-ER2JtvwyK9OpzkscefJtUQZssnvxpPhlVxpkHv80Grg",
+      "scope": "The source question is the first one in Section 6. The remaining questions about arbitrary boundary counts, patterns for growing boundary counts, and interior rigidity in lattice polygons have separate scopes.",
+      "source_statement": "Section 6, printed page 10, paragraph 3, asks which integers are B6-collinear. Section 1, printed page 2, defines Bn-collinear positive integers using an existence requirement and universal geometric collinearity."
+    },
+    "dependencies": "The frozen target imports Mathlib for real convex hulls, topology, finite set cardinality and affine collinearity. The upstream theorem is cited as evidence for the stated answer.",
+    "domains": "The three vertices are in the integer lattice, the region and affine line are in the real plane, and the interior count is a positive natural number.",
+    "nonvacuity": "The Lean existential conjunct prevents a count with no realizing triangle from satisfying the predicate on the strength of a vacuous universal condition.",
+    "preparer": "site-publication-4f0e324d02e1d926b22ac6884f845b8fd9b472b3",
+    "reviewer": "site-review-ER2JtvwyK9OpzkscefJtUQZssnvxpPhlVxpkHv80Grg",
+    "source_sha256": "1402c982a8e7df918e13530dc86011d468fe019fb30719ebc5481a95a428ffe2",
+    "target_digest": "0075fff7a3ade1885b0e147da28980b4cb658b36a504094c38f1dd7d6103928a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jonathan Sakunkoo",
+      "Annabella Sakunkoo",
+      "Dana Paquin"
+    ],
+    "locator": "§6, printed p. 10, paragraph 3, first research question. The definition of Bn-collinear integers is in §1, printed p. 2.",
+    "path": "README.md",
+    "prior_credit": "Sakunkoo, Sakunkoo and Paquin classify the four- and five-boundary-point cases in Theorems 1 and 2 of their paper and pose the six-boundary-point case in §6. TrureTuring proves the full six-boundary-point classification at the cited fixed revision, including existence of realizing triangles for k = 1 and k = 2 and exclusion of every other positive interior count from forced collinearity.",
+    "revision": "4f0e324d02e1d926b22ac6884f845b8fd9b472b3",
+    "sha256": "1402c982a8e7df918e13530dc86011d468fe019fb30719ebc5481a95a428ffe2"
+  },
+  "source_digest": "1402c982a8e7df918e13530dc86011d468fe019fb30719ebc5481a95a428ffe2",
+  "sources": {
+    "README.md": {
+      "sha256": "1402c982a8e7df918e13530dc86011d468fe019fb30719ebc5481a95a428ffe2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nstructure B6LatticeTriangle where\n  a : ℤ × ℤ\n  b : ℤ × ℤ\n  c : ℤ × ℤ\n  nondegenerate :\n    (b.1 - a.1) * (c.2 - a.2) - (b.2 - a.2) * (c.1 - a.1) ≠ 0\n\ndef B6LatticeTriangle.embed (p : ℤ × ℤ) : ℝ × ℝ := (p.1, p.2)\n\ndef B6LatticeTriangle.region (T : B6LatticeTriangle) : Set (ℝ × ℝ) :=\n  convexHull ℝ {B6LatticeTriangle.embed T.a, B6LatticeTriangle.embed T.b,\n    B6LatticeTriangle.embed T.c}\n\nnoncomputable def B6LatticeTriangle.boundaryCount (T : B6LatticeTriangle) : ℕ :=\n  (B6LatticeTriangle.embed ⁻¹' frontier T.region).ncard\n\nnoncomputable def B6LatticeTriangle.interiorCount (T : B6LatticeTriangle) : ℕ :=\n  (B6LatticeTriangle.embed ⁻¹' _root_.interior T.region).ncard\n\n/-- Existence and forced collinearity at a given positive interior count. -/\ndef IsB6Collinear (k : ℕ) : Prop :=\n  ∃ T : B6LatticeTriangle, T.boundaryCount = 6 ∧ T.interiorCount = k ∧\n    ∀ U : B6LatticeTriangle, U.boundaryCount = 6 → U.interiorCount = k →\n      Collinear ℝ (B6LatticeTriangle.embed ''\n        (B6LatticeTriangle.embed ⁻¹' _root_.interior U.region))\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 0 < k → (IsB6Collinear k ↔ k = 1 ∨ k = 2)\n",
+    "state": "preparing",
+    "target_digest": "0075fff7a3ade1885b0e147da28980b4cb658b36a504094c38f1dd7d6103928a"
+  },
+  "target_id": "proposition"
+}

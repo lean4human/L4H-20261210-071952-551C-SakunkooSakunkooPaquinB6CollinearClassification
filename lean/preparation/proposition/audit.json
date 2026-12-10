@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The nonzero determinant excludes coincident or collinear vertices while allowing either sign and any ordering.",
+      "clause": "triangle_geometry",
+      "conclusion": "Each record gives a lattice triangle, and every lattice triangle arises from an ordering of its three vertices.",
+      "definitions": "The record stores three integer pairs, embeds them coordinatewise in the real plane, and takes their real convex hull.",
+      "dependencies": "The definition uses Mathlib's real convex hull and the standard inclusion of the integer lattice in the real plane.",
+      "hypotheses": "The nonzero difference determinant is exactly the noncollinearity condition on the three embedded vertices.",
+      "nonvacuity": "Every ordinary nondegenerate lattice triangle supplies a record, so the triangle predicate preserves the pool of possible witnesses.",
+      "quantifiers": "The definition applies to each triangle quantified as a witness or as an arbitrary realizing triangle.",
+      "scope_and_credit": "This is the standard lattice-triangle specialization of the authors' lattice-polygon definition on printed page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The frontier includes the three vertices, each once, and the strict interior excludes every edge point.",
+      "clause": "boundary_and_interior_counts",
+      "conclusion": "Set.ncard counts precisely the lattice points on the three sides or strictly inside the triangle, respectively.",
+      "definitions": "The boundary count uses the lattice preimage of the Euclidean frontier and the interior count uses the lattice preimage of the Euclidean interior.",
+      "dependencies": "The counting definitions need only Mathlib's frontier, interior and Set.ncard on the integer lattice.",
+      "hypotheses": "The counts are taken in the real plane after constructing the convex hull of the three integer vertices.",
+      "nonvacuity": "The convex hull of three points is bounded in the real plane and thus each lattice preimage is finite.",
+      "quantifiers": "Both counting functions are defined for every triangle and are used identically for the witness and the universal test.",
+      "scope_and_credit": "The two counts implement the paper's conventions, including its explicit accounting for all three vertices in Section 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The realization requirement applies even at k equal to one or two, where the geometric collinearity condition is automatic.",
+      "clause": "realization_exists",
+      "conclusion": "A proof of IsB6Collinear k must produce one realizing triangle satisfying both count equalities.",
+      "definitions": "The existential part of IsB6Collinear uses the same boundaryCount and interiorCount defined for every lattice triangle.",
+      "dependencies": "The witness type and both count functions are declared in the frozen target itself.",
+      "hypotheses": "The witness is required to have six boundary lattice points and exactly k interior lattice points, with positivity supplied by wishpool_target_prop.",
+      "nonvacuity": "An unrealizable count cannot be B6-collinear, as the existential witness is a conjunct of the predicate.",
+      "quantifiers": "For a fixed positive k the target asks for at least one witness triangle whose boundary and interior counts agree with the two given values.",
+      "scope_and_credit": "The existence qualification is taken from the authors' definition in Section 1 and specialized to the six-boundary-point question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The common line may contain one or two points and need not be unique. Boundary lattice points are outside the collinearity test.",
+      "clause": "forced_collinearity",
+      "conclusion": "For each realizing triangle all its interior lattice points are on an affine real line, which may depend on that triangle.",
+      "definitions": "The image of the lattice preimage of the real interior is the set of real points tested by Collinear ℝ.",
+      "dependencies": "Mathlib's real affine Collinear predicate applies to precisely the embedded interior lattice points of U.",
+      "hypotheses": "The universal claim is conditioned on boundaryCount equal to six and interiorCount equal to the same k as the witness.",
+      "nonvacuity": "The existential part of the predicate ensures that the universal condition has at least one triangle to test.",
+      "quantifiers": "The universal binder ranges over all triangles U and both implications restrict it to the triangles with the given counts.",
+      "scope_and_credit": "This is the universal collinearity in the authors' Section 1 definition, restricted to the first question in Section 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is outside the paper's positive domain. One and two are included, while every remaining positive count is covered by the exclusion direction.",
+      "clause": "classification",
+      "conclusion": "The equivalence both rules out every other positive count and establishes existence and forced collinearity at one and two.",
+      "definitions": "The left side uses the full predicate IsB6Collinear. The disjunction k = 1 or k = 2 expresses membership in the proposed two-element set.",
+      "dependencies": "The frozen target imports Mathlib. A separate proof submission may use the pinned upstream classification theorem to prove the equivalence.",
+      "hypotheses": "Positivity is explicit in the outer binder, and the fixed boundary count of six is built into IsB6Collinear.",
+      "nonvacuity": "The right-to-left implication requires actual witnesses at one and two. The left-to-right implication applies only when the full predicate holds.",
+      "quantifiers": "The classification quantifies over all natural numbers under the hypothesis 0 < k, which represents every positive integer.",
+      "scope_and_credit": "Sakunkoo, Sakunkoo and Paquin pose the classification in Section 6. The supplied answer one and two is credited to the separate fixed TrureTuring theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a6e0c34b7632630de5789471f8d2d05cdba2a4cfdf703c8f723a20c45c46edc8",
+  "repository": "lean4human/L4H-20261210-071952-551C-SakunkooSakunkooPaquinB6CollinearClassification",
+  "reviewer_operation": "site-review-ER2JtvwyK9OpzkscefJtUQZssnvxpPhlVxpkHv80Grg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses cover the triangle domain, the two counts, the existence of a realizing triangle, collinearity in every realizing triangle, and both directions of the classification for positive counts. Section 1 supplies the definition, while the first question in Section 6 supplies the classification task. The frozen README records the answer one and two, which the separate fixed TrureTuring declaration proves. The remaining three questions in Section 6 have wider or different scopes and are recorded with their own coordinates.",
+  "source_digest": "1402c982a8e7df918e13530dc86011d468fe019fb30719ebc5481a95a428ffe2",
+  "target_id": "proposition"
+}
