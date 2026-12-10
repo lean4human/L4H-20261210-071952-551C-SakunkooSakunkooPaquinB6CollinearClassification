@@ -24,6 +24,30 @@
           "value": "该题接续三、四、五个边界格点情形的分类，精确刻画在六个边界格点的条件下，何种内部格点数能够保证所有实现该计数的三角形的内部格点共线。"
         }
       },
+      "review": {
+        "boundary_cases": "The frontier includes the vertices, the interior is strict, and positivity excludes zero. Counts one and two still require realizing triangles.",
+        "correspondence": {
+          "conclusion": "The target states that the full predicate holds exactly for the positive counts one and two, giving both directions of the classification.",
+          "correspondence": "Equality of the set of qualifying positive integers with the two-element set is encoded as the pointwise equivalence between IsB6Collinear k and k = 1 or k = 2, for every k satisfying 0 < k.",
+          "definitions": "The frozen Lean target represents a lattice triangle by three noncollinear integer-coordinate vertices and uses the integer points in the frontier and interior of the real convex hull.",
+          "hypotheses": "The positive interior count k is arbitrary. Both triangles in the predicate are subject to boundary count equal to six and interior count equal to k.",
+          "reviewer": "site-review-ER2JtvwyK9OpzkscefJtUQZssnvxpPhlVxpkHv80Grg",
+          "scope": "The source question is the first one in Section 6. The remaining questions about arbitrary boundary counts, patterns for growing boundary counts, and interior rigidity in lattice polygons have separate scopes.",
+          "source_statement": "Section 6, printed page 10, paragraph 3, asks which integers are B6-collinear. Section 1, printed page 2, defines Bn-collinear positive integers using an existence requirement and universal geometric collinearity."
+        },
+        "dependencies": "The frozen target imports Mathlib for real convex hulls, topology, finite set cardinality and affine collinearity. The upstream theorem is cited as evidence for the stated answer.",
+        "domains": "The three vertices are in the integer lattice, the region and affine line are in the real plane, and the interior count is a positive natural number.",
+        "evidence": {
+          "audit_sha256": "87d2c7a26d2590c1a6b36bb6cb1665137be5dbedec32469c4bb5d2b7fb7cd654",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a6e0c34b7632630de5789471f8d2d05cdba2a4cfdf703c8f723a20c45c46edc8"
+        },
+        "nonvacuity": "The Lean existential conjunct prevents a count with no realizing triangle from satisfying the predicate on the strength of a vacuous universal condition.",
+        "preparer": "site-publication-4f0e324d02e1d926b22ac6884f845b8fd9b472b3",
+        "reviewer": "site-review-ER2JtvwyK9OpzkscefJtUQZssnvxpPhlVxpkHv80Grg",
+        "source_sha256": "1402c982a8e7df918e13530dc86011d468fe019fb30719ebc5481a95a428ffe2",
+        "target_digest": "0075fff7a3ade1885b0e147da28980b4cb658b36a504094c38f1dd7d6103928a"
+      },
       "source": {
         "authors": [
           "Jonathan Sakunkoo",
@@ -36,7 +60,7 @@
         "revision": "4f0e324d02e1d926b22ac6884f845b8fd9b472b3",
         "sha256": "1402c982a8e7df918e13530dc86011d468fe019fb30719ebc5481a95a428ffe2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0075fff7a3ade1885b0e147da28980b4cb658b36a504094c38f1dd7d6103928a"
     }
   }
