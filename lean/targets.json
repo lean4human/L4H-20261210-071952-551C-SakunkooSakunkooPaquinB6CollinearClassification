@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-071952-551C-SakunkooSakunkooPaquinB6CollinearClassification",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "A lattice triangle $T$ is the convex hull in $\\mathbb{R}^2$ of three noncollinear points of $\\mathbb{Z}^2$. Let $B(T)$ count the lattice points on its boundary, including all three vertices, and let $I(T)$ count the lattice points in its interior.\n\nA positive integer $k$ is called $B_6$-collinear if there exists at least one lattice triangle with $B(T)=6$ and $I(T)=k$, and every lattice triangle with these two counts has all its interior lattice points on a common straight line.\n\nThe authors ask which integers, if any, are $B_6$-collinear. Prove that the set of all $B_6$-collinear positive integers is exactly $\\{1,2\\}$.",
+          "title": "Sakunkoo–Sakunkoo–Paquin’s classification question for B6-collinear integers",
+          "value": "This determines the next boundary-count case after the classifications for three, four and five boundary lattice points. It characterizes precisely when the two lattice-point counts force collinearity of every realizing triangle’s interior points."
+        },
+        "zh": {
+          "statement": "格点三角形 $T$ 是三个不共线的 $\\mathbb{Z}^2$ 中的点在 $\\mathbb{R}^2$ 中的凸包。记 $B(T)$ 为其边界上全部格点的数目（包含三个顶点），$I(T)$ 为其内部格点的数目。\n\n若至少存在一个满足 $B(T)=6$ 且 $I(T)=k$ 的格点三角形，并且每个满足这两个计数条件的格点三角形的全部内部格点均位于同一条直线上，则称正整数 $k$ 为 $B_6$-共线整数。\n\n作者询问哪些整数是 $B_6$-共线整数。证明所有 $B_6$-共线正整数构成的集合恰为 $\\{1,2\\}$。",
+          "title": "Sakunkoo–Sakunkoo–Paquin 的六边界格点三角形共线整数分类问题",
+          "value": "该题接续三、四、五个边界格点情形的分类，精确刻画在六个边界格点的条件下，何种内部格点数能够保证所有实现该计数的三角形的内部格点共线。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jonathan Sakunkoo",
+          "Annabella Sakunkoo",
+          "Dana Paquin"
+        ],
+        "locator": "§6, printed p. 10, paragraph 3, first research question. The definition of Bn-collinear integers is in §1, printed p. 2.",
+        "path": "README.md",
+        "prior_credit": "Sakunkoo, Sakunkoo and Paquin classify the four- and five-boundary-point cases in Theorems 1 and 2 of their paper and pose the six-boundary-point case in §6. TrureTuring proves the full six-boundary-point classification at the cited fixed revision, including existence of realizing triangles for k = 1 and k = 2 and exclusion of every other positive interior count from forced collinearity.",
+        "revision": "4f0e324d02e1d926b22ac6884f845b8fd9b472b3",
+        "sha256": "1402c982a8e7df918e13530dc86011d468fe019fb30719ebc5481a95a428ffe2"
+      },
+      "state": "preparing",
+      "target_digest": "0075fff7a3ade1885b0e147da28980b4cb658b36a504094c38f1dd7d6103928a"
+    }
+  }
 }
